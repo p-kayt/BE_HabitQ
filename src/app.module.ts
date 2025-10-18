@@ -7,6 +7,7 @@ import { ResponseService } from './common/response/response.service';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { AllExceptionsFilter } from './common/exceptions/all-exceptions.filter';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
+import { HabitModule } from './habit/habit.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { ResponseInterceptor } from './common/interceptors/response.interceptor'
         configService.get('defaultConnection')!,
     }),
     AuthModule,
+    HabitModule,
   ],
   providers: [
     ResponseService,

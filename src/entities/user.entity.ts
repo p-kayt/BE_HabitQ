@@ -2,9 +2,12 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Habit } from './habit.entity';
+import { HabitLog } from './habit-log.entity';
 
 export enum Role {
   USER = 'USER',
@@ -61,4 +64,11 @@ export class User {
 
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt: Date;
+
+  //relation
+  @OneToMany(() => Habit, (habit) => habit.user)
+  habits: Habit[];
+
+  @OneToMany(() => HabitLog, (log) => log.user)
+  habitLogs: HabitLog[];
 }
